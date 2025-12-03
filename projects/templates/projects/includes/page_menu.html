@@ -1,0 +1,82 @@
+{% load static %}
+<link href="{% static 'pages/css/custom_ckeditor.css' %}" rel="stylesheet">
+
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container">
+        <span class="navbar-brand" href="#"><i></i></span>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#nep" aria-controls="nep"
+                aria-expanded="false">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nep">
+            <ul class="navbar-nav mr-auto">
+                <!--<li class="nav-item">
+                    <a class="nav-link" href="{% url 'projects:grafana' %}"><i>Grafana</i></a>
+                </li>-->
+                {% if 'Modulo.view_gascopacks' in request.user.get_all_permissions or 'Modulo.view_gascopacks' in request.user.user.get_group_permissions %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'projects:gascopack' %}"><i>GascoPacks</i></a>
+                </li>
+                {% endif %}
+
+                {% if 'Modulo.view_gascontigo' in request.user.get_all_permissions or 'Modulo.view_gascontigo' in request.user.user.get_group_permissions %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'projects:gascontigo' %}"><i>Gascontigo</i></a>
+                </li>
+                {% endif %}
+
+                {% if 'Modulo.view_gascoluz' in request.user.get_all_permissions or 'Modulo.view_gascoluz' in request.user.user.get_group_permissions %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'projects:gascoluz' %}"><i>GascoLuz</i></a>
+                </li>
+                {% endif %}
+
+                {% if 'Modulo.view_pagoenlinea' in request.user.get_all_permissions or 'Modulo.view_pagoenlinea' in request.user.user.get_group_permissions %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'projects:pagoenlinea' %}"><i>Pago en Linea</i></a>
+                </li>
+                {% endif %}
+
+                {% if 'Modulo.view_links' in request.user.get_all_permissions or 'Modulo.view_links' in request.user.user.get_group_permissions %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'projects:links' %}"><i>Links</i></a>
+                </li>
+                {% endif %}
+
+                {% if 'Modulo.view_info' in request.user.get_all_permissions or 'Modulo.view_info' in request.user.user.get_group_permissions %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'projects:datosp' %}"><i>Info</i></a>
+                </li>
+                {% endif %}
+
+                {% if 'Modulo.view_metrica' in request.user.get_all_permissions or 'Modulo.view_metrica' in request.user.user.get_group_permissions %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'projects:jira' %}"><i>Métricas</i></a>
+                </li>
+                {% endif %}
+
+                {% if 'Modulo.view_global' in request.user.get_all_permissions or 'Modulo.view_global' in request.user.user.get_group_permissions %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'projects:global' %}"><i>Global</i></a>
+                </li>
+                {% endif %}
+
+                {% if 'Modulo.view_aux' in request.user.get_all_permissions or 'Modulo.view_aux' in request.user.user.get_group_permissions %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'projects:aux' %}"><i>Aux</i></a>
+                </li>
+                {% endif %}
+
+                {% if 'Modulo.view_gascopacks' in request.user.get_all_permissions or 'Modulo.view_gascopacks' in request.user.user.get_group_permissions %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'projects:mobile' %}"><i>Mobile</i></a>
+                </li>
+                {% endif %}
+                <li class="nav-item">
+                    <a class="nav-link" href=""><i>P</i></a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

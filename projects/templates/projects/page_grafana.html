@@ -1,0 +1,26 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}Páginas{% endblock %}
+{% block content %}
+{% include 'projects/includes/page_menu.html' %}
+<main role="main">
+    <div class="container mb-4">
+        <div class="row mt-3">
+            <div class="col-md-9 mx-auto">
+                <h2 class="mb-4"><u>SMS-GPacks</u></h2>
+                <div>
+                    <p><b>Búsqueda de Código SMS(Gascopacks)</b></p>
+                    <input type="text" class="form-control datepicker" id="start_date" data-date-format="YYYY-MM-DD"
+                           placeholder="FECHA INICIO(yyyy-mm-dd)">
+                    <input type="text" class="form-control datepicker" id="end_date" data-date-format="YYYY-MM-DD"
+                           placeholder="FECHA FIN(yyyy-mm-dd)">
+                    <button class="btn btn-primary btn-block" id="btn-search">Buscar</button>
+                    <br>
+                    <div id="result" class="container bg-light border"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+{% endblock %}

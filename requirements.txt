@@ -1,0 +1,10 @@
+django-ckeditor
+gunicorn
+psycopg2
+django-cors-headers
+whitenoise
+pandas
+requests
+openpyxl
+django-db-geventpool
+gevent

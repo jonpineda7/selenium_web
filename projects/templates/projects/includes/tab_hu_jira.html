@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Subir archivo Excel</title>
+</head>
+<body>
+<div class="container mt-5">
+    <form method="post" enctype="multipart/form-data" id="upload-huform" class="mb-4">
+        {% csrf_token %}
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <input type="file" name="excel_file" id="filehu-input" accept=".xlsx" class="form-control">
+            </div>
+            <div class="col-md-3">
+                <button id="upload-hu-button" class="btn btn-primary btn-sm" type="submit">Cargar Excel</button>
+            </div>
+        </div>
+    </form>
+    <div id="resulthu"></div>
+    {% load static %}
+    <!-- Enlace de descarga de la plantilla Excel -->
+    <p class="mt-3">Descarga la plantilla de Excel <a href="{% static 'core/files/plantilla_hu.xlsx' %}"
+                                                      download="plantilla.xlsx">aquí</a></p>(Es necesario dejar la fecha con una comilla simple ej: "'2023-12-05")
+    <div class="card">
+        <div class="card-body">
+            <div id="data">
+                <input type="text" class="form-control datepicker" id="start_date_hu" data-date-format="YYYY-MM-DD"
+                   placeholder="FECHA INICIO(yyyy-mm-dd)" required>
+                <input type="text" class="form-control datepicker" id="end_date_hu" data-date-format="YYYY-MM-DD"
+                   placeholder="FECHA FIN(yyyy-mm-dd)" required>
+                <br>
+                <select id="project_hu" class="form-control">
+                        <option value="all">Todos</option>
+                        <option value="GascoPacks">GascoPacks</option>
+                        <option value="GascoLuz">GascoLuz</option>
+                        <option value="Gascontigo">Gascontigo</option>
+                        <option value="PedidoEnLinea">PedidoEnLinea</option>
+                    </select>
+                <br>
+                <button class="btn btn-info btn-sm" id="show-data-hu">Mostrar Datos</button>
+                <br><br>
+                <div id="result-edit-hu"></div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover" id="data-hu">
+                    <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Proyecto</th>
+                        <th>Fecha</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <!-- Los datos se cargarán aquí -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('upload-huform').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const uploadButton = document.getElementById('upload-hu-button');
+        const fileInput = document.getElementById('filehu-input');
+        const formData = new FormData();
+        formData.append('excel_file', fileInput.files[0]);
+
+        uploadButton.disabled = true;
+        uploadButton.innerHTML = 'Cargando...';
+
+        fetch('{% url 'projects:process_hu' %}', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('resulthu').innerHTML = 'Datos cargados en la base de datos.';
+            uploadButton.disabled = false;
+            uploadButton.innerHTML = 'Cargar Excel';
+        })
+        .catch(error => {
+            console.error(error);
+            uploadButton.disabled = false;
+            uploadButton.innerHTML = 'Cargar Excel';
+        });
+    });
+</script>
+</body>
+</html>

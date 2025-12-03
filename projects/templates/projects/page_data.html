@@ -1,0 +1,41 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}Páginas{% endblock %}
+{% block content %}
+{% include 'projects/includes/page_menu.html' %}
+<main role="main">
+  <div class="container">
+        <h2>Datos de Prueba</h2>
+        <p>Datos utilizados para pruebas de Selenium</p>
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th colspan="2">Datos Cliente</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Nombre:</td>
+                    <td><input type="text" class="form-control"></td>
+                </tr>
+                <tr>
+                    <td>Rut:</td>
+                    <td><input type="text" class="form-control"></td>
+                </tr>
+                <tr>
+                    <td>Fono</td>
+                    <td><input type="text" class="form-control"></td>
+                </tr>
+                <tr>
+                    <td>Mail</td>
+                    <td><input type="text" class="form-control"></td>
+                </tr>
+                <tr>
+                    <td colspan="2"><button type="submit" class="btn btn-success">Guardar</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</main>
+{% endblock %}

@@ -1,0 +1,291 @@
+<div class="container mt-5">
+    <h3>Configuración</h3>
+    <!-- Acordeón -->
+    <div id="accordion">
+        <!-- Item 1: Ingresar datos -->
+        <div class="card">
+            <div class="card-header" id="headingOne">
+                <h5 class="mb-0">
+                    <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true"
+                            aria-controls="collapseOne">
+                        Ingresar Configuración
+                    </button>
+                </h5>
+            </div>
+
+            <div id="collapseOne" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
+                <div class="card-body">
+                    <table class="table table-hover">
+                        <thead>
+                        <tr>
+                            <th colspan="2">Datos Plataforma</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>OS:</td>
+                            <td><select class="form-control" id="os">
+                                <option value="OS X">OS X</option>
+                                <option value="Windows">Windows</option>
+                                <option value="">Mobile</option>
+                            </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Os Versión:</td>
+                            <td><input type="text" class="form-control" id="os-version"></td>
+                        </tr>
+                        <tr>
+                            <td>Browser:</td>
+                            <td>
+                                <select class="form-control" id="browser">
+                                    <option value="Chrome">Chrome</option>
+                                    <option value="chrome">Chrome(Mobile)</option>
+                                    <option value="Firefox">Firefox</option>
+                                    <option value="Edge">Edge</option>
+                                    <option value="Safari">Safari</option>
+                                    <option value="safari">Safari(Mobile)</option>
+                                    <option value="Opera">Opera</option>
+                                    <option value="samsung">Samsung(Mobile)</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Browser Version:</td>
+                            <td><input type="text" class="form-control" id="browser-version"></td>
+                        </tr>
+                        <tr>
+                            <td>Dispositivo(Mobile):</td>
+                            <td><input type="text" class="form-control" id="device-name"></td>
+                        </tr>
+                        <tr>
+                            <td>Proyecto:</td>
+                            <td><select class="form-control project-list" id="project-name">
+                                <option value="ARQUETIPO">ARQUETIPO</option>
+                                <option value="GASCOPACK">GASCOPACK</option>
+                                <option value="GASCOLUZ">GASCOLUZ</option>
+                                <option value="SGP">SGP</option>
+                                <option value="VALEDIGITAL">VALE DIGITAL</option>
+                            </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Estado:</td>
+                            <td><select class="form-control" id="status-conf">
+                                <option value="true">HABILITADO</option>
+                                <option value="false">DESHABILITADO</option>
+                            </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <button type="button" id="send-data-aut" name="send-data-aut" class="btn btn-success">
+                                    Guardar
+                                </button>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <div id="result-insert-dataaut"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 2: Datos de prueba -->
+        <div class="card">
+            <div class="card-header" id="headingTwo">
+                <h5 class="mb-0">
+                    <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseTwo"
+                            aria-expanded="false" aria-controls="collapseTwo">
+                        Configuraciones
+                    </button>
+                </h5>
+            </div>
+            <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion">
+                <div class="card-body">
+                    <div id="data">
+                        <div class="row">
+                            <div class="col">
+                                <button class="btn btn-info" id="show-data-aut">Mostrar Datos</button>
+                            </div>
+                            <div class="col"><i class="fas fa-database"
+                                                style="font-size: 24px; cursor: pointer;"
+                                                data-toggle="modal" data-target="#dpModal"></i>
+                                <!-- Modal -->
+                                <div class="modal" id="dpModal">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+
+                                            <!-- Cabecera del Modal -->
+                                            <div class="modal-header">
+                                                <h5 class="modal-title"><i class="fas fa-database"></i> SQL </h5>
+                                                <button type="button" class="close" data-dismiss="modal">&times;
+                                                </button>
+                                            </div>
+
+                                            <!-- Cuerpo del Modal -->
+                                            <div class="modal-content">
+                                                <!-- Código SQL con resaltado de sintaxis -->
+                                                <pre><code class="sql" id="textoParaCopiarConfigSdk">
+SELECT id,
+                               os,
+                               os_version,
+                               browser_name,
+                               browser_version,
+                               device_name,
+                               parallels_perplatform,
+                               status_conf,
+                               project
+                         FROM public.qa_browserstack_platforms;</code></pre>
+                                            </div>
+
+                                            <!-- Pie del Modal -->
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                                                    Cerrar
+                                                </button>
+                                                <button type="button" class="btn btn-primary"
+                                                        onclick="copiarTextoSms()">Copiar
+                                                </button>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <br>
+                        <div id="result-delete-aut"></div>
+                        <br><br>
+                        <table class="table table-hover table-responsive" id="data-capability">
+                            <thead>
+                            <tr>
+                                <th>OS</th>
+                                <th>OS Version</th>
+                                <th>Browser</th>
+                                <th>Browser Version</th>
+                                <th>Dispositivo</th>
+                                <th>Proyecto</th>
+                                <th>Habilitado</th>
+                                <th>Editar</th>
+                                <th>Eliminar</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="editModal" tabindex="-1" role="dialog" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editModalLabel">Editar Datos</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- Agrega los campos de edición aquí -->
+                <div class="form-group">
+                    <label for="os_edit">OS:</label>
+                    <select class="form-control" id="os_edit">
+                        <option value="OS X">OS X</option>
+                        <option value="Windows">Windows</option>
+                        <option value="">Mobile</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="os_version_edit">OS Version:</label>
+                    <input type="text" id="os_version_edit" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="browser_edit">Browser:</label>
+                    <select class="form-control" id="browser_edit">
+                        <option value="Chrome">Chrome</option>
+                        <option value="Firefox">Firefox</option>
+                        <option value="Edge">Edge</option>
+                        <option value="Safari">Safari</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="browser_version_edit">Browser Version:</label>
+                    <input type="text" id="browser_version_edit" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="device_edit">Dispositivo:</label>
+                    <input type="text" id="device_edit" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="project_edit">Proyecto:</label>
+                    <select class="form-control project-list" id="project_edit">
+                        <option value="ARQUETIPO">ARQUETIPO</option>
+                        <option value="GASCOPACK">GASCOPACK</option>
+                        <option value="GASCOLUZ">GASCOLUZ</option>
+                        <option value="SGP">SGP</option>
+                        <option value="VALEDIGITAL">VALE giDIGITAL</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="status_conf_edit">Estado:</label>
+                    <select class="form-control" id="status_conf_edit">
+                        <option value="true">HABILITADO</option>
+                        <option value="false">DESHABILITADO</option>
+                    </select>
+                </div>
+                <!-- Repite para otros campos -->
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-primary" id="saveChangesBtnConfSdk">Guardar Cambios</button>
+                <input type="hidden" id="idRegistro">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function copiarTextoSms() {
+      // Obtiene los elementos que contienen los textos a concatenar
+    var textoElement1 = document.getElementById("textoParaCopiarConfigSdk");
+
+    // Obtiene el contenido de cada elemento
+    var texto1 = textoElement1.textContent || textoElement1.innerText;
+
+    // Concatena los textos
+    var textoConcatenado = texto1;
+
+    // Crea un elemento temporal para copiar el texto concatenado
+    var tempElement = document.createElement("textarea");
+    tempElement.value = textoConcatenado;
+    document.body.appendChild(tempElement);
+
+    // Selecciona y copia el texto
+    tempElement.select();
+    document.execCommand("copy");
+
+    // Remueve el elemento temporal
+    document.body.removeChild(tempElement);
+    }
+
+    document.addEventListener('DOMContentLoaded', (event) => {
+        hljs.highlightAll();
+    });
+
+    function openModal() {
+        var modal = document.getElementById('dpModal');
+        modal.style.display = 'block';
+    }
+
+// Llamamos a la función con una URL específica al cargar la página o en algún evento específico
+document.addEventListener('DOMContentLoaded', () => {
+  const apiUrl = 'getprojectlist';  // Reemplaza con la URL de la API real
+  fillSelectWithApiData(apiUrl);
+});
+</script>

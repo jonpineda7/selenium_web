@@ -1,0 +1,156 @@
+<div class="row">
+    <div class="col">
+        <h4 class="mb-4"><u>Limpiar Registros Validación Número Serie</u></h4>
+        <p>- Eliminar registros asociados al número de teléfono(9xxxxxxxx) para validar número de serie como cliente
+            nuevo, Ingrese teléfono a liberar:</p>
+    </div>
+</div>
+<div class="row">
+    <div class="col">
+        <input type="text" class="form-control" placeholder="Número Teléfono(9xxxxxxxx)"
+               maxlength="11" id="phone-number-clean">
+    </div>
+    <div class="col">
+
+    </div>
+    <div class="col">
+        <button class="btn btn-primary btn-block" id="btn-clean-serie-gp">Liberar</button>
+    </div>
+    <div class="col"><i class="fas fa-database"
+                        style="font-size: 24px; cursor: pointer;"
+                        data-toggle="modal" data-target="#globalModal"></i>
+        <!-- Modal -->
+        <div class="modal" id="globalModal">
+            <div class="modal-dialog">
+                <div class="modal-content">
+
+                    <!-- Cabecera del Modal -->
+                    <div class="modal-header">
+                        <h5 class="modal-title"><i class="fas fa-database"></i> SQL </h5>
+                        <button type="button" class="close" data-dismiss="modal">&times;
+                        </button>
+                    </div>
+
+                    <!-- Cuerpo del Modal -->
+                    <div class="modal-content">
+                        <!-- Código SQL con resaltado de sintaxis -->
+                        <pre><code class="sql" id="textoParaCopiarGlimpiar">DELETE FROM rel_gasco_sch_security.cliente_validacion_detalle
+WHERE cliente_validacion_id IN (
+    SELECT id FROM rel_gasco_sch_security.cliente_validacion
+        WHERE telefono = %s
+);
+
+DELETE FROM rel_gasco_sch_security.cliente_validacion
+    WHERE telefono = %s</code></pre>
+                    </div>
+
+                    <!-- Pie del Modal -->
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                            Cerrar
+                        </button>
+                        <button type="button" class="btn btn-primary"
+                                onclick="copiarTextoSms('textoParaCopiarGlimpiar')">Copiar
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br>
+<div id="result-clean" class="container bg-light border"></div>
+<br>
+<div class="row">
+    <div class="col">
+        <h4 class="mb-4"><u>Liberar Teléfono Validación Número Serie</u></h4>
+        <p>- Liberar número de teléfono(9xxxxxxxx) para volver a validar número de serie, Ingrese teléfono a
+            liberar:</p>
+    </div>
+</div>
+<div class="row">
+    <div class="col">
+        <input type="text" class="form-control" placeholder="Número Teléfono(9xxxxxxxx)"
+               maxlength="9" id="phone-number-serie">
+    </div>
+    <div class="col">
+    </div>
+    <div class="col">
+        <button class="btn btn-primary btn-block" id="btn-liberar-serie-gp">Liberar</button>
+    </div>
+    <div class="col"><i class="fas fa-database"
+                                                style="font-size: 24px; cursor: pointer;"
+                                                data-toggle="modal" data-target="#globalModalB"></i>
+                                <!-- Modal -->
+                                <div class="modal" id="globalModalB">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+
+                                            <!-- Cabecera del Modal -->
+                                            <div class="modal-header">
+                                                <h5 class="modal-title"><i class="fas fa-database"></i> SQL </h5>
+                                                <button type="button" class="close" data-dismiss="modal">&times;
+                                                </button>
+                                            </div>
+
+                                            <!-- Cuerpo del Modal -->
+                                            <div class="modal-content">
+                                                <!-- Código SQL con resaltado de sintaxis -->
+                                                <pre><code class="sql" id="textoParaCopiarGNumserie">UPDATE rel_gasco_sch_security.cliente_validacion
+SET intentos = '1', intentos_total = '1', estado_id = 1
+WHERE telefono = %s;</code></pre>
+                                            </div>
+
+                                            <!-- Pie del Modal -->
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                                                    Cerrar
+                                                </button>
+                                                <button type="button" class="btn btn-primary"
+                                                        onclick="copiarTextoSms('textoParaCopiarGNumserie')">Copiar
+                                                </button>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+</div>
+<br>
+<div id="result-serie" class="container bg-light border"></div>
+<br>
+
+<script>
+    function copiarTextoSms(field) {
+      // Obtiene los elementos que contienen los textos a concatenar
+    var textoElement1 = document.getElementById(field);
+
+    // Obtiene el contenido de cada elemento
+    var texto1 = textoElement1.textContent || textoElement1.innerText;
+
+    // Concatena los textos
+    var textoConcatenado = texto1;
+
+    // Crea un elemento temporal para copiar el texto concatenado
+    var tempElement = document.createElement("textarea");
+    tempElement.value = textoConcatenado;
+    document.body.appendChild(tempElement);
+
+    // Selecciona y copia el texto
+    tempElement.select();
+    document.execCommand("copy");
+
+    // Remueve el elemento temporal
+    document.body.removeChild(tempElement);
+    }
+
+    document.addEventListener('DOMContentLoaded', (event) => {
+        hljs.highlightAll();
+    });
+
+    function openModal() {
+        var modal = document.getElementById('globalModalB');
+        modal.style.display = 'block';
+    }
+</script>

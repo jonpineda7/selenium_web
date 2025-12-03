@@ -1,0 +1,74 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}Páginas{% endblock %}
+{% block content %}
+{% include 'projects/includes/page_menu.html' %}
+<main role="main">
+    <div class="container mb-4">
+        <div class="row mt-3">
+            <div class="col-md-12 mx-auto">
+                <h2 class="mb-4"><u>Jira</u></h2>
+
+                <div>
+                    <ul class="nav nav-tabs" id="myTabs" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="info-jira-tab" data-toggle="tab"
+                               href="#info-jira"
+                               role="tab" aria-controls="info-jira" aria-selected="true">Información</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="funcionalidades-tab" data-toggle="tab" href="#funcionalidades-jira"
+                               role="tab"
+                               aria-controls="funcionalidades-jira"
+                               aria-selected="false">Funcionalidades</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="casosdeprueba-tab" data-toggle="tab" href="#casosdeprueba-jira"
+                               role="tab"
+                               aria-controls="casosdeprueba-jira"
+                               aria-selected="false">Casos de Prueba</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="hu-tab" data-toggle="tab" href="#hu-jira" role="tab"
+                               aria-controls="hu-jira"
+                               aria-selected="false">H.U.</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="ca-tab" data-toggle="tab" href="#ca-jira" role="tab"
+                               aria-controls="ca-jira"
+                               aria-selected="false">Criterios Aceptación</a>
+                        </li>
+                    </ul>
+
+                    <!-- Tab panes -->
+                    <div class="tab-content">
+                        <div class="tab-pane fade show active" id="info-jira" role="tabpanel"
+                             aria-labelledby="info-tab">
+                            <br>
+                            <div class="container">
+                                {% include 'projects/includes/tab_info_jira.html' %}
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="funcionalidades-jira" role="tabpanel"
+                             aria-labelledby="funcionalidades-tab">
+                            {% include 'projects/includes/tab_funcionalidades_jira.html' %}
+                        </div>
+                        <div class="tab-pane fade" id="casosdeprueba-jira" role="tabpanel"
+                             aria-labelledby="casosdeprueba-tab">
+                            {% include 'projects/includes/tab_casosdeprueba_jira.html' %}
+                        </div>
+                        <div class="tab-pane fade" id="hu-jira" role="tabpanel"
+                             aria-labelledby="hu-tab">
+                            {% include 'projects/includes/tab_hu_jira.html' %}
+                        </div>
+                        <div class="tab-pane fade" id="ca-jira" role="tabpanel"
+                             aria-labelledby="ca-tab">
+                            {% include 'projects/includes/tab_ca_jira.html' %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

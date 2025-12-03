@@ -1,0 +1,130 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}Links{% endblock %}
+{% block content %}
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+</head>
+<body>
+ <div class="container my-4 ">
+            <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="#">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="#">Otros</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Links</li>
+          </ol>
+        </nav>
+   </div>
+<div class="container p-5 my-4 border">
+       <h2>Enlaces Importantes</h2>
+       <h6>[texto]</h6>
+       <br>
+    <div class="row">
+          <div class="col-sm-4">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">Links Proyectos Ambiente QA</div>
+              <div class="card-body">
+               <div class="container mt-3">
+                  <p>Haga click para abrir el listado de los accesos a los dintintos proyectos en QA</p>
+                  <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#myModal">Acceder a listado</button>
+                </div>
+                  <div class="modal" id="myModal">
+                      <div class="modal-dialog">
+                        <div class="modal-content">
+                          <!-- Modal Header -->
+                          <div class="modal-header">
+                            <h4 class="modal-title">Proyectos QA</h4>
+                          </div>
+                          <!-- Modal body -->
+                          <div class="modal-body">
+                                  <a class="w3-button w3-block w3-left-align" href="https://exegol.gascosistemas.com/#/">GascoPacks</a>
+                                  <a class="w3-button w3-block w3-left-align" href="https://origae-6.gascosistemas.com/customer-register/#/client-form/1661362595">Gascontigo Hogar/Pyme</a>
+                                  <a class="w3-button w3-block w3-left-align" href="https://origae-6.gascosistemas.com/campaigns/#/login">Mi Campaña</a>
+                                  <a class="w3-button w3-block w3-left-align" href="https://origae-6.gascosistemas.com/distributor-order/#/login">Trifuerza</a>
+                                  <a class="w3-button w3-block w3-left-align" href="https://origae-6.gascosistemas.com/pagos/#/pagoenlinea/paso1">Pago en Linea</a>
+                                  <a class="w3-button w3-block w3-left-align" href="https://origae-6.gascosistemas.com/landing-gasco-luz/#/">GascoLuz</a>
+                                  <a class="w3-button w3-block w3-left-align" href="https://polismassa.gascosistemas.com/validation">GascoPass</a>
+                                  <a class="w3-button w3-block w3-left-align" href="https://sgp.gascosistemas.com/">Sistema de Gestion Produccion (SGP)</a>
+                                  <a class="w3-button w3-block w3-left-align" href="https://chandrila.gascosistemas.com/">Vale Digital</a>
+                          </div>
+                          <!-- Modal footer -->
+                          <div class="modal-footer">
+                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">Otros Links</div>
+              <div class="card-body">
+               <div class="container mt-3">
+                  <p>Haga click para abrir el listado de otros links del area QA </p>
+                  <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#myModalOtros"> Acceder a listado </button>
+                </div>
+                  <div class="modal" id="myModalOtros">
+                      <div class="modal-dialog">
+                        <div class="modal-content">
+
+                          <!-- Modal Header -->
+                          <div class="modal-header">
+                            <h4 class="modal-title">Otros Links</h4>
+                          </div>
+                          <!-- Modal body -->
+                          <div class="modal-body">
+                                 <a class="w3-button w3-block w3-left-align" href="https://bespin.gascosistemas.com/d/f3e9cdc3-e5af-469d-b787-59b054955c3d/metricas-qa?orgId=1&from=now-6h&to=now&timezone=browser"> Metricas QA</a>
+                                  <a class="w3-button w3-block w3-left-align" href="https://trello.com/b/K4CmaZBx/qa">Trello QA</a>
+                                  <a class="w3-button w3-block w3-left-align" href="https://starkiller.gascosistemas.com/projects/links/#:~:text=Tareas%20de%20QA-,Jira,-%3A%20Jira">Jira</a>
+                          </div>
+                          <!-- Modal footer -->
+                          <div class="modal-footer">
+                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+              </div>
+            </div>
+          </div>
+         <div class="col-sm-4">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">Confluence</div>
+                 <div class="card-body">
+                <div class="container mt-3">
+                  <p>Haga click para abrir el acceso de nuestro confluence del area QA </p>
+                  <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#myModalConfluence"> Acceder a listado </button>
+                 </div>
+                  <div class="modal" id="myModalConfluence">
+                      <div class="modal-dialog">
+                        <div class="modal-content">
+
+                          <!-- Modal Header -->
+                           <div class="card-header">
+                            <h4 class="modal-title">Confluence</h4>
+                          </div>
+                          <!-- Modal body -->
+                          <div class="modal-body">
+                                 <a class="w3-button w3-block w3-left-align" href="https://bespin.gascosistemas.com/d/f3e9cdc3-e5af-469d-b787-59b054955c3d/metricas-qa?orgId=1&from=now-6h&to=now&timezone=browser"> Metricas QA</a>
+                                  <a class="w3-button w3-block w3-left-align" href="https://trello.com/b/K4CmaZBx/qa">Trello QA</a>
+                                  <a class="w3-button w3-block w3-left-align" href="https://starkiller.gascosistemas.com/projects/links/#:~:text=Tareas%20de%20QA-,Jira,-%3A%20Jira">Jira</a>
+                          </div>
+                          <!-- Modal footer -->
+                          <div class="modal-footer">
+                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+</body>
+</html>
+{% endblock %}

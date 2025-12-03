@@ -1,0 +1,196 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}Tarjetas Transbank Prueba{% endblock %}
+{% block content %}
+ <html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+  </head>
+  <body>
+   <div class="container my-4 ">
+            <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="#">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="#">Otros</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Datos de Prueba</li>
+          </ol>
+        </nav>
+   </div>
+   <div class="container p-5 my-4 border">
+        <h2>Tarjetas de Prueba</h2>
+        <h6>Para las transacciones Webpay en el ambiente de integración se deben usar estas tarjetas de prueba:</h6>
+        <br>
+        <div class="row">
+          <div class="col-sm-4">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">Tarjeta Crédito</div>
+              <div class="card-body">
+               <div class="container mt-3">
+                  <p>Haga click para acceder al listado de tarjetas de datos prueba </p>
+                  <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#myModal">Acceder a listado</button>
+                </div>
+                  <div class="modal" id="myModal">
+                      <div class="modal-dialog  modal-xl">
+                        <div class="modal-content">
+                          <!-- Modal Header -->
+                          <div class="modal-header">
+                            <h4 class="modal-title">Datos de Prueba</h4>
+                          </div>
+                          <!-- Modal body -->
+                          <div class="modal-body">
+                               <table class="table table-hover">
+                    <thead>
+                    <tr>
+                        <th>Tipo de tarjeta</th>
+                        <th>Datos Tarjeta</th>
+                        <th>Resultado</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>VISA</td>
+                        <td>4051 8856 0044 6623</td>
+                        <td>Genera transacciones aprobadas.</td>
+                    </tr>
+                    <tr>
+                        <td>AMEX</td>
+                        <td>3700 0000 0002 032</td>
+                        <td>Genera transacciones aprobadas.</td>
+                    </tr>
+                    <tr>
+                        <td>MASTERCARD</td>
+                        <td>5186 0595 5959 0568</td>
+                        <td>Genera transacciones rechazadas.</td>
+                    </tr>
+                    </tbody>
+                </table>
+                          </div>
+                             <div class="container">
+                                   <div class="alert alert-light" role="alert">
+                                       Los siguientes datos son para todas las tarjetas:
+                                         CVV: 123
+                                         <br>
+                                         Fecha Expiracion: Cualquier fecha actual o superior
+                                    </div>
+                            </div>
+                          <!-- Modal footer -->
+                          <div class="modal-footer">
+                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">Tajeta Débito / Prepago</div>
+              <div class="card-body">
+               <div class="container mt-3">
+                  <p>Haga click para acceder al listado de tarjetas de datos prueba </p>
+                  <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#myModalOtros"> Acceder a listado </button>
+                </div>
+                  <div class="modal" id="myModalOtros">
+                      <div class="modal-dialog  modal-xl">
+                        <div class="modal-content">
+
+                          <!-- Modal Header -->
+                          <div class="modal-header">
+                            <h4 class="modal-title">Datos de Prueba</h4>
+                          </div>
+                          <!-- Modal body -->
+                          <div class="modal-body">
+                             <table class="table table-hover">
+                                <thead>
+                                <tr>
+                                    <th>Tipo de tarjeta</th>
+                                    <th>Datos Tarjeta</th>
+                                    <th>Resultado</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr>
+                                    <td>REDCOMPRA</td>
+                                    <td>4051 8842 3993 7763</td>
+                                    <td>Genera transacciones aprobadas (para operaciones que permiten débito Redcompra)</td>
+                                </tr>
+                                <tr>
+                                    <td>REDCOMPRA</td>
+                                    <td>4511 3466 6003 7060</td>
+                                    <td>Genera transacciones aprobadas (para operaciones que permiten débito Redcompra)</td>
+                                </tr>
+                                <tr>
+                                    <td>REDCOMPRA</td>
+                                    <td>5186 0085 4123 3829</td>
+                                    <td>Genera transacciones rechazadas (para operaciones que permiten débito Redcompra)</td>
+                                </tr>
+                                <tr>
+                                    <td>PREPAGO VISA</td>
+                                    <td>4051 8860 0005 6590</td>
+                                    <td>Genera transacciones aprobadas.</td>
+                                </tr>
+                                <tr>
+                                    <td>PREPAGO MASTERCARD</td>
+                                    <td>5186 1741 1062 9480</td>
+                                    <td>Genera transacciones rechazadas.</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                          <div class="container">
+                           <div class="alert alert-light" role="alert">
+                               Los siguientes datos son para todas las tarjetas:
+                                 CVV: 123
+                                 <br>
+                                 Fecha Expiracion: Cualquier fecha actual o superior
+                            </div>
+                          </div>
+
+                          </div>
+                          <!-- Modal footer -->
+                          <div class="modal-footer">
+                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+               <div class="card">
+                       <div class="card-body">
+                            <div class="alert" role="alert">
+                                    En el formulario de autenticacion transbank se deberan ingresar los siguientes datos:
+                                <br>
+                                  <table>
+                                    <tr>
+                                    <td>Rut</td>
+                                    <td> : 11.111.111-1</td>
+                                    </tr>
+                                    <tr>
+                                    <td>Contraseña</td>
+                                    <td>: 123</td>
+                                    </tr>
+                                   </table>
+                               </div>
+                            </div>
+                      </div>
+          </div>
+        </div>
+        </div>
+    <br>
+ </body>
+     <script>
+    function myFunction(id) {
+      var x = document.getElementById(id);
+      if (x.className.indexOf("w3-show") == -1) {
+        x.className += " w3-show";
+      } else {
+        x.className = x.className.replace(" w3-show", "");
+      }
+    }
+    </script>
+ </html>
+{% endblock %}

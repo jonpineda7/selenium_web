@@ -1,0 +1,232 @@
+<div class="container mt-5">
+    <h3>Datos de Prueba</h3>
+    <!-- Acordeón -->
+    <div id="accordion">
+        <!-- Item 1: Ingresar datos -->
+        <div class="card">
+            <div class="card-header" id="headingOne">
+                <h5 class="mb-0">
+                    <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true"
+                            aria-controls="collapseOne">
+                        Ingresar datos
+                    </button>
+                </h5>
+            </div>
+
+            <div id="collapseOne" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
+                <div class="card-body">
+                    <table class="table table-hover">
+                        <thead>
+                        <tr>
+                            <th colspan="2">Datos Cliente</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>Nombre:</td>
+                            <td><input type="text" class="form-control" id="gp-nombre"></td>
+                        </tr>
+                        <tr>
+                            <td>Rut:</td>
+                            <td><input type="text" class="form-control" id="gp-rut"></td>
+                        </tr>
+                        <tr>
+                            <td>Num Serie:</td>
+                            <td><input type="text" class="form-control" id="gp-numserie"></td>
+                        </tr>
+                        <tr>
+                            <td>Fono</td>
+                            <td><input type="text" class="form-control" id="gp-fono"></td>
+                        </tr>
+                        <tr>
+                            <td>Mail</td>
+                            <td><input type="text" class="form-control" id="gp-mail"></td>
+                        </tr>
+                        <tr>
+                            <td>Categoría</td>
+                            <td>
+                                <select class="form-control" id="gp-categoria">
+                                    <option value="Cliente Válido">Cliente Válido</option>
+                                    <option value="Cliente No Válido">Cliente No Válido</option>
+                                    <option value="Cliente sin registros">Cliente sin registros</option>
+                                    <option value="Cliente con registros">Cliente con registros</option>
+                                    <option value="Empresa">Empresa</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <button type="button" id="send-data-gp" name="send-data-gp" class="btn btn-success">
+                                    Guardar
+                                </button>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <div id="result-insert-datagp"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 2: Datos de prueba -->
+        <div class="card">
+            <div class="card-header" id="headingTwo">
+                <h5 class="mb-0">
+                    <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseTwo"
+                            aria-expanded="false" aria-controls="collapseTwo">
+                        Datos de prueba
+                    </button>
+                </h5>
+            </div>
+            <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion">
+                <div class="card-body">
+                    <div id="data">
+                        <div class="row">
+                            <div class="col">
+                                <button class="btn btn-info" id="show-data-gp">Mostrar Datos</button>
+                            </div>
+                            <div class="col"><i class="fas fa-database"
+                                                style="font-size: 24px; cursor: pointer;"
+                                                data-toggle="modal" data-target="#dpModal"></i>
+                                <!-- Modal -->
+                                <div class="modal" id="dpModal">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+
+                                            <!-- Cabecera del Modal -->
+                                            <div class="modal-header">
+                                                <h5 class="modal-title"><i class="fas fa-database"></i> SQL </h5>
+                                                <button type="button" class="close" data-dismiss="modal">&times;
+                                                </button>
+                                            </div>
+
+                                            <!-- Cuerpo del Modal -->
+                                            <div class="modal-content">
+                                                <!-- Código SQL con resaltado de sintaxis -->
+                                                <pre><code class="sql" id="textoParaCopiarPL">SELECT id,
+   rut,
+   fono,
+   mail,
+   nombre,
+   num_serie,
+   categoria
+FROM public.qa_gascopacks;</code></pre>
+                                            </div>
+
+                                            <!-- Pie del Modal -->
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                                                    Cerrar
+                                                </button>
+                                                <button type="button" class="btn btn-primary"
+                                                        onclick="copiarTextoSms()">Copiar
+                                                </button>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <br>
+                        <div id="result-delete-gp"></div>
+                        <br><br>
+                        <table class="table table-hover table-responsive" id="data-gpacks">
+                            <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Rut</th>
+                                <th>Num Serie</th>
+                                <th>Fono</th>
+                                <th>Mail</th>
+                                <th>Categoría</th>
+                                <th>Editar</th>
+                                <th>Eliminar</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="editModal" tabindex="-1" role="dialog" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editModalLabel">Editar Datos</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- Agrega los campos de edición aquí -->
+                <div class="form-group">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="rut">Rut:</label>
+                    <input type="text" id="rut" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="rut">Num Serie:</label>
+                    <input type="text" id="numSerie" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="rut">Fono:</label>
+                    <input type="text" id="fono" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="rut">Mail:</label>
+                    <input type="text" id="mail" class="form-control">
+                </div>
+                <!-- Repite para otros campos -->
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-primary" id="saveChangesBtn">Guardar Cambios</button>
+                <input type="hidden" id="idRegistro">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function copiarTextoSms() {
+      // Obtiene los elementos que contienen los textos a concatenar
+    var textoElement1 = document.getElementById("textoParaCopiarPL");
+
+    // Obtiene el contenido de cada elemento
+    var texto1 = textoElement1.textContent || textoElement1.innerText;
+
+    // Concatena los textos
+    var textoConcatenado = texto1;
+
+    // Crea un elemento temporal para copiar el texto concatenado
+    var tempElement = document.createElement("textarea");
+    tempElement.value = textoConcatenado;
+    document.body.appendChild(tempElement);
+
+    // Selecciona y copia el texto
+    tempElement.select();
+    document.execCommand("copy");
+
+    // Remueve el elemento temporal
+    document.body.removeChild(tempElement);
+    }
+
+    document.addEventListener('DOMContentLoaded', (event) => {
+        hljs.highlightAll();
+    });
+
+    function openModal() {
+        var modal = document.getElementById('dpModal');
+        modal.style.display = 'block';
+    }
+</script>

@@ -1,0 +1,51 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}Páginas{% endblock %}
+{% block content %}
+{% include 'projects/includes/page_menu.html' %}
+<main role="main">
+    <div class="container mb-4">
+        <div class="row mt-3">
+            <div class="col-md-10 mx-auto">
+                <h2 class="mb-4"><u>Pago en Linea</u></h2>
+                <div>
+                    <ul class="nav nav-tabs" id="myTabs" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="funcionalidades-tab" data-toggle="tab"
+                               href="#funcionalidades"
+                               role="tab" aria-controls="funcionalidades" aria-selected="true">Funcionalidades</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="datos-tab" data-toggle="tab" href="#datos" role="tab"
+                               aria-controls="datos"
+                               aria-selected="false">Datos de Prueba</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="ambiente-tab" data-toggle="tab" href="#ambiente" role="tab"
+                               aria-controls="ambiente" aria-selected="false">Preparar Ambiente</a>
+                        </li>
+                    </ul>
+
+                    <!-- Tab panes -->
+                    <div class="tab-content">
+                        <div class="tab-pane fade show active" id="funcionalidades" role="tabpanel"
+                             aria-labelledby="funcionalidades-tab">
+                            <br>
+                            <div class="container">
+                                {% include 'projects/includes/tab_funcionalidades_pel.html' %}
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="datos" role="tabpanel" aria-labelledby="datos-tab">
+                            {% include 'projects/includes/tab_datosprueba_pel.html' %}
+                        </div>
+                        <div class="tab-pane fade" id="ambiente" role="tabpanel" aria-labelledby="ambiente-tab">
+                            {% include 'projects/includes/tab_preparar_ambiente_pel.html' %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+{% endblock %}

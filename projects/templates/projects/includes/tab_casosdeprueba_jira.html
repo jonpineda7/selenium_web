@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Subir archivo Excel</title>
+</head>
+<body>
+<div class="container mt-5">
+    <form method="post" enctype="multipart/form-data" id="upload-form" class="mb-4">
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <input type="file" name="excel_file" id="file-input" accept=".xlsx" class="form-control">
+            </div>
+            <div class="col-md-6">
+                <button id="upload-button" class="btn btn-primary btn-sm" type="submit">Cargar Excel</button>
+            </div>
+        </div>
+    </form>
+    {% load static %}
+    <!-- Enlace de descarga de la plantilla Excel -->
+    <p class="mt-3">Descarga la plantilla de Excel <a href="{% static 'core/files/plantilla_cp.xlsx' %}"
+                                                      download="plantilla.xlsx">aquí</a></p>
+    <div class="card">
+        <div class="card-body">
+            <div id="data">
+                <div class="form-check">
+                    <!-- Utiliza la clase form-check-input para estilizar el checkbox -->
+                    <input class="form-check-input" value="SI" type="checkbox" id="regresion" class="form-control" checked>
+                    <!-- Utiliza la clase form-check-label para estilizar la etiqueta del checkbox -->
+                    <label class="form-check-label" for="regresion">Regresión</label>
+                </div>
+                <br>
+                <select id="project_cp" class="form-control">
+                        <option value="all">Todos</option>
+                        <option value="GascoPacks">GascoPacks</option>
+                        <option value="GascoLuz">GascoLuz</option>
+                        <option value="Gascontigo">Gascontigo</option>
+                        <option value="PedidoEnLinea">PedidoEnLinea</option>
+                        <option value="ClubGasco">ClubGasco</option>
+                        <option value="Gasconnect">Gasconnect</option>
+                    </select>
+                <br>
+                <button class="btn btn-info btn-sm" id="show-data-cp">Mostrar Datos</button>
+                <br><br>
+                <div id="result-edit-cp"></div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover" id="data-cp">
+                    <thead>
+                    <tr>
+                        <th>Proyecto</th>
+                        <th>Módulo</th>
+                        <th>N° Caso</th>
+                        <th>Regresión</th>
+                        <th>Criticidad</th>
+                        <th>Automatizado</th>
+                        <th>Creado</th>
+                        <th>Modificado</th>
+                        <th>
+                            <button class="btn btn-primary btn-sm" id="btn-save-cp">Guardar</button>
+                        </th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <!-- Los datos se cargarán aquí -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('upload-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const uploadButton = document.getElementById('upload-button');
+        const fileInput = document.getElementById('file-input');
+        const formData = new FormData();
+        formData.append('excel_file', fileInput.files[0]);
+
+        uploadButton.disabled = true;
+        uploadButton.innerHTML = 'Cargando...';
+
+        fetch('{% url 'projects:process_excel' %}', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('result').innerHTML = 'Datos cargados en la base de datos.';
+            uploadButton.disabled = false;
+            uploadButton.innerHTML = 'Cargar Excel';
+        })
+        .catch(error => {
+            console.error(error);
+            uploadButton.disabled = false;
+            uploadButton.innerHTML = 'Cargar Excel';
+        });
+    });
+</script>
+</body>
+</html>

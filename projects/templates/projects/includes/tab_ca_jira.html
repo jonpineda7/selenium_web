@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Subir archivo Excel</title>
+</head>
+<body>
+<div class="container mt-5">
+    <form method="post" enctype="multipart/form-data" id="upload-caform" class="mb-4">
+        {% csrf_token %}
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <input type="file" name="excel_file" id="fileca-input" accept=".xlsx" class="form-control">
+            </div>
+            <div class="col-md-3">
+                <button id="upload-ca-button" class="btn btn-primary btn-sm" type="submit">Cargar Excel</button>
+            </div>
+        </div>
+    </form>
+    <div id="resultca"></div>
+    {% load static %}
+    <!-- Enlace de descarga de la plantilla Excel -->
+    <p class="mt-3">Descarga la plantilla de Excel <a href="{% static 'core/files/plantilla_ca.xlsx' %}"
+                                                      download="plantilla.xlsx">aquí</a></p>
+    <div class="card">
+        <div class="card-body">
+            <div id="data">
+                <input type="text" class="form-control datepicker" id="start_date_ca" data-date-format="YYYY-MM-DD"
+                   placeholder="FECHA INICIO(yyyy-mm-dd)" required>
+                <input type="text" class="form-control datepicker" id="end_date_ca" data-date-format="YYYY-MM-DD"
+                   placeholder="FECHA FIN(yyyy-mm-dd)" required>
+                <br>
+                <input type="text" class="form-control" id="ca" placeholder="CLG-12">
+                <br>
+                <button class="btn btn-info btn-sm" id="show-data-ca">Mostrar Datos</button>
+                <br><br>
+                <div id="result-edit-ca"></div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover" id="data-ca">
+                    <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Num C.A.</th>
+                        <th>Criterio Aceptación</th>
+                        <th>Creado</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <!-- Los datos se cargarán aquí -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('upload-caform').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const uploadButton = document.getElementById('upload-ca-button');
+        const fileInput = document.getElementById('fileca-input');
+        const formData = new FormData();
+        formData.append('excel_file', fileInput.files[0]);
+
+        uploadButton.disabled = true;
+        uploadButton.innerHTML = 'Cargando...';
+
+        fetch('{% url 'projects:process_ca' %}', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('resultca').innerHTML = 'Datos cargados en la base de datos.';
+            document.getElementById('resultca').style.padding = '15px';
+            document.getElementById('resultca').style.backgroundColor = '#dff0d8';
+            document.getElementById('resultca').style.border = '1px solid #d6e9c6';
+            document.getElementById('resultca').style.color = '#3c763d';
+            document.getElementById('resultca').style.borderRadius = '4px';
+            document.getElementById('resultca').style.fontWeight = 'bold';
+            document.getElementById('resultca').style.fontFamily = 'Arial, sans-serif';
+            document.getElementById('resultca').style.fontSize = '16px';
+            document.getElementById('resultca').style.textAlign = 'center';
+            document.getElementById('resultca').style.maxWidth = '400px';
+            document.getElementById('resultca').style.margin = '20px auto';
+            uploadButton.disabled = false;
+            uploadButton.innerHTML = 'Cargar Excel';
+        })
+        .catch(error => {
+            console.error(error);
+            uploadButton.disabled = false;
+            uploadButton.innerHTML = 'Cargar Excel';
+        });
+    });
+</script>
+</body>
+</html>

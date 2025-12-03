@@ -1,0 +1,34 @@
+pipelines:
+  branches:
+    certificacion:
+      - step:
+          name: Docker build and Push ECR AWS
+          services:
+            - docker
+          caches:
+            - docker
+          script:
+            # install aws cli v2 and configure
+            - curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+            - unzip awscliv2.zip
+            - ./aws/install
+            - aws configure set aws_access_key_id $AWS_QA_ACCESS_KEY_ID
+            - aws configure set aws_secret_access_key $AWS_QA_SECRET_ACCESS_KEY
+            - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $AWS_QA_ECR_URL
+            # checking if the ecr repository exists, otherwise create it
+            - aws ecr describe-repositories --repository-names $BITBUCKET_REPO_SLUG || aws ecr create-repository --repository-name $BITBUCKET_REPO_SLUG
+            # build and push the image
+            - export IMAGE_NAME="$AWS_QA_ECR_URL/$BITBUCKET_REPO_SLUG:qa-latest"
+            - docker build -t $IMAGE_NAME .
+            - docker push $IMAGE_NAME
+      - step:
+          name: Deploy ECS Cluster AWS
+          script:
+            - pipe: atlassian/aws-ecs-deploy:1.7.0
+              variables:
+                AWS_ACCESS_KEY_ID: $AWS_QA_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_QA_SECRET_ACCESS_KEY
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                CLUSTER_NAME: 'backend-api'
+                SERVICE_NAME: $BITBUCKET_REPO_SLUG
+                FORCE_NEW_DEPLOYMENT: 'true'

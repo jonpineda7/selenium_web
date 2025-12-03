@@ -1,0 +1,55 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}Páginas{% endblock %}
+{% block content %}
+{% include 'projects/includes/page_menu.html' %}
+<main role="main">
+    <div class="container mb-4">
+        <div class="row mt-3">
+            <div class="col-md-10 mx-auto">
+                <h2 class="mb-4"><u>Global</u></h2>
+                <div>
+                    <ul class="nav nav-tabs" id="myTabs" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="global-tab" data-toggle="tab"
+                               href="#global"
+                               role="tab" aria-controls="global" aria-selected="true">Funcionalidades</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="globaldata-tab" data-toggle="tab"
+                               href="#globaldata"
+                               role="tab" aria-controls="globaldata">Datos de Prueba</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="globalotp-tab" data-toggle="tab"
+                               href="#globalotp"
+                               role="tab" aria-controls="globalotp">OTP</a>
+                        </li>
+                    </ul>
+
+                    <!-- Tab panes -->
+                    <div class="tab-content">
+                        <div class="tab-pane fade show active" id="global" role="tabpanel"
+                             aria-labelledby="global-tab">
+                            <br>
+                            <div class="container">
+                                {% include 'projects/includes/tab_global.html' %}
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="globaldata" role="tabpanel" aria-labelledby="globaldata-tab">
+                            {% include 'projects/includes/tab_globaldatosprueba.html' %}
+                        </div>
+                        <div class="tab-pane fade" id="globalotp" role="tabpanel" aria-labelledby="globalotp-tab">
+                            {% include 'projects/includes/tab_globalotp.html' %}
+                        </div>
+                        <div class="tab-pane fade" id="ambiente" role="tabpanel" aria-labelledby="ambiente-tab">
+                            {% include 'projects/includes/tab_preparar_ambiente.html' %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+{% endblock %}

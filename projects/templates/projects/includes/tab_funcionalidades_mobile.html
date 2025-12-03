@@ -1,0 +1,109 @@
+<div class="col-md-9">
+    <h4 class="mb-4"><u>Liberar Usuario Gasconnect</u></h4>
+    <div>
+        <p>- Liberar usuario en Gasconnect para poder registrarse(Elimina registros en Hana y en MongoDB):</p>
+        <div class="row">
+            <div class="col">
+                <input type="text" class="form-control" placeholder="Ingrese Valor" id="data-user">
+            </div>
+            <div class="col">
+                <label class="form-check-label" for="type_search">Con Rut</label>
+                <select id="type_search" name="type_search">
+                    <option value="rut">RUT</option>
+                    <option value="email">MAIL</option>
+                </select>
+            </div>
+            <div class="col">
+                <button class="btn btn-primary btn-block" id="btn-liberar-gasconnect">Liberar</button>
+            </div>
+            <div class="col"><i class="fas fa-database"
+                                style="font-size: 24px; cursor: pointer;"
+                                data-toggle="modal" data-target="#mobileModal"></i>
+                <!-- Modal -->
+                <div class="modal" id="mobileModal">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+
+                            <!-- Cabecera del Modal -->
+                            <div class="modal-header">
+                                <h5 class="modal-title"><i class="fas fa-database"></i> SQL </h5>
+                                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                            </div>
+
+                            <!-- Cuerpo del Modal -->
+                            <div class="modal-content">
+                                <!-- Código SQL con resaltado de sintaxis -->
+                                <pre><code class="sql" id="textoParaCopiar">DELETE FROM PHONE_NUMBERS WHERE CUSTOMER_ID = (SELECT c.ID FROM CUSTOMERS c WHERE c.{field} = %s)</code></pre>
+                                <pre><code class="sql" id="textoParaCopiar2">DELETE FROM ADDITIONAL_INFORMATION WHERE CUSTOMER_ID = (SELECT c.ID FROM CUSTOMERS c WHERE c.{field} = %s)</code></pre>
+                                <pre><code class="sql" id="textoParaCopiar3">DELETE FROM CUSTOMERS c WHERE c.{field} = %s</code></pre>
+                            </div>
+
+                            <!-- Pie del Modal -->
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                                <button type="button" class="btn btn-primary" onclick="copiarTextoMobile()">Copiar
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br>
+<div id="result" class="container bg-light border"></div>
+<br>
+<div class="col-md-9">
+    <h4 class="mb-4"><u>Recepción de Mail</u></h4>
+    <div>
+        <p><b>Búsqueda de Código Mail</b></p>
+        <input type="text" class="form-control datepicker" id="start_date" data-date-format="YYYY-MM-DD"
+               placeholder="FECHA INICIO(yyyy-mm-dd)">
+        <input type="text" class="form-control datepicker" id="end_date" data-date-format="YYYY-MM-DD"
+               placeholder="FECHA FIN(yyyy-mm-dd)">
+        <button class="btn btn-primary btn-block" id="btn-search-mailcode">Buscar</button>
+        <br>
+        <div id="result-mailcode" class="container bg-light border"></div>
+    </div>
+</div>
+<br>
+
+<script>
+    function copiarTextoMobile() {
+      // Obtiene los elementos que contienen los textos a concatenar
+    var textoElement1 = document.getElementById("textoParaCopiar");
+    var textoElement2 = document.getElementById("textoParaCopiar2");
+    var textoElement3 = document.getElementById("textoParaCopiar3");
+
+    // Obtiene el contenido de cada elemento
+    var texto1 = textoElement1.textContent || textoElement1.innerText;
+    var texto2 = textoElement2.textContent || textoElement2.innerText;
+    var texto3 = textoElement3.textContent || textoElement3.innerText;
+
+    // Concatena los textos
+    var textoConcatenado = texto1 + '\n\n' + texto2 + '\n\n' + texto3;
+
+    // Crea un elemento temporal para copiar el texto concatenado
+    var tempElement = document.createElement("textarea");
+    tempElement.value = textoConcatenado;
+    document.body.appendChild(tempElement);
+
+    // Selecciona y copia el texto
+    tempElement.select();
+    document.execCommand("copy");
+
+    // Remueve el elemento temporal
+    document.body.removeChild(tempElement);
+    }
+
+    document.addEventListener('DOMContentLoaded', (event) => {
+        hljs.highlightAll();
+    });
+
+    function openModal() {
+        var modal = document.getElementById('mobileModal');
+        modal.style.display = 'block';
+    }
+</script>

@@ -1,0 +1,214 @@
+<div class="container mt-5">
+    <h3>Datos de Prueba</h3>
+    <!-- Acordeón -->
+    <div id="accordion">
+        <!-- Item 1: Ingresar datos -->
+        <div class="card">
+            <div class="card-header" id="headingOne">
+                <h5 class="mb-0">
+                    <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true"
+                            aria-controls="collapseOne">
+                        Ingresar Capability
+                    </button>
+                </h5>
+            </div>
+
+            <div id="collapseOne" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
+                <div class="card-body">
+                    <table class="table table-hover">
+                        <thead>
+                        <tr>
+                            <th colspan="2">Datos Cliente</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>Platform Version:</td>
+                            <td><input type="text" class="form-control" id="platform-version"></td>
+                        </tr>
+                        <tr>
+                            <td>Device Name:</td>
+                            <td><input type="text" class="form-control" id="device-name"></td>
+                        </tr>
+                        <tr>
+                            <td>SO:</td>
+                            <td>
+                                <select class="form-control" id="so">
+                                    <option value="Android">Android</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>App:</td>
+                            <td><input type="text" class="form-control" id="app"></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <button type="button" id="send-data-cp" name="send-data-cp" class="btn btn-success">
+                                    Guardar
+                                </button>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <div id="result-insert-datacp"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 2: Datos de prueba -->
+        <div class="card">
+            <div class="card-header" id="headingTwo">
+                <h5 class="mb-0">
+                    <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseTwo"
+                            aria-expanded="false" aria-controls="collapseTwo">
+                        Capability
+                    </button>
+                </h5>
+            </div>
+            <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion">
+                <div class="card-body">
+                    <div id="data">
+                        <div class="row">
+                            <div class="col">
+                                <button class="btn btn-info" id="show-data-cap">Mostrar Datos</button>
+                            </div>
+                            <div class="col"><i class="fas fa-database"
+                                                style="font-size: 24px; cursor: pointer;"
+                                                data-toggle="modal" data-target="#dpModal"></i>
+                                <!-- Modal -->
+                                <div class="modal" id="dpModal">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+
+                                            <!-- Cabecera del Modal -->
+                                            <div class="modal-header">
+                                                <h5 class="modal-title"><i class="fas fa-database"></i> SQL </h5>
+                                                <button type="button" class="close" data-dismiss="modal">&times;
+                                                </button>
+                                            </div>
+
+                                            <!-- Cuerpo del Modal -->
+                                            <div class="modal-content">
+                                                <!-- Código SQL con resaltado de sintaxis -->
+                                                <pre><code class="sql" id="textoParaCopiarCapability">
+SELECT id,
+       platform_version,
+       device_name,
+       so,
+       app
+FROM public.qa_capability_mobile
+WHERE so = 'ANDROID';</code></pre>
+                                            </div>
+
+                                            <!-- Pie del Modal -->
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                                                    Cerrar
+                                                </button>
+                                                <button type="button" class="btn btn-primary"
+                                                        onclick="copiarTextoSms()">Copiar
+                                                </button>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <br>
+                        <div id="result-delete-gp"></div>
+                        <br><br>
+                        <table class="table table-hover table-responsive" id="data-capability">
+                            <thead>
+                            <tr>
+                                <th>Platform Version</th>
+                                <th>Device Name</th>
+                                <th>SO</th>
+                                <th>App</th>
+                                <th>Editar</th>
+                                <th>Eliminar</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="editModal" tabindex="-1" role="dialog" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editModalLabel">Editar Datos</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- Agrega los campos de edición aquí -->
+                <div class="form-group">
+                    <label for="platform_version_edit">Platform Version:</label>
+                    <input type="text" id="platform_version_edit" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="device_name_edit">Device Name:</label>
+                    <input type="text" id="device_name_edit" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="so_edit">SO:</label>
+                    <input type="text" id="so_edit" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="app_edit">App:</label>
+                    <input type="text" id="app_edit" class="form-control">
+                </div>
+                <!-- Repite para otros campos -->
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-primary" id="saveChangesBtnCap">Guardar Cambios</button>
+                <input type="hidden" id="idRegistro">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function copiarTextoSms() {
+      // Obtiene los elementos que contienen los textos a concatenar
+    var textoElement1 = document.getElementById("textoParaCopiarCapability");
+
+    // Obtiene el contenido de cada elemento
+    var texto1 = textoElement1.textContent || textoElement1.innerText;
+
+    // Concatena los textos
+    var textoConcatenado = texto1;
+
+    // Crea un elemento temporal para copiar el texto concatenado
+    var tempElement = document.createElement("textarea");
+    tempElement.value = textoConcatenado;
+    document.body.appendChild(tempElement);
+
+    // Selecciona y copia el texto
+    tempElement.select();
+    document.execCommand("copy");
+
+    // Remueve el elemento temporal
+    document.body.removeChild(tempElement);
+    }
+
+    document.addEventListener('DOMContentLoaded', (event) => {
+        hljs.highlightAll();
+    });
+
+    function openModal() {
+        var modal = document.getElementById('dpModal');
+        modal.style.display = 'block';
+    }
+</script>

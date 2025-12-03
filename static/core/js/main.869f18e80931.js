@@ -1,0 +1,288 @@
+const IPAPI = "https://coruscant.gascosistemas.com/apihelper/";
+
+$(function () {
+
+    //Grafana
+    $('.datepicker').datepicker({
+      dateFormat: "yy-mm-dd"  // Cambia el formato aquí según tus preferencias
+    });
+
+    $('#btn-search').click(function(){
+        $('#btn-search').html('Buscando...').attr('disabled', 'true');
+        try {
+                var startdate = $('#start_date').val();
+                var enddate = $('#end_date').val();
+
+                if ( startdate == '' || enddate == '') {
+                    const fecha = new Date();
+
+                    // Obtenemos el año, el mes y el día
+                    const anio = fecha.getFullYear();
+                    const mes = String(fecha.getMonth() + 1).padStart(2, '0'); // Sumamos 1 al mes porque en JavaScript los meses van de 0 a 11
+                    const dia = String(fecha.getDate()).padStart(2, '0');
+                    const fechaFormateada = `${anio}-${mes}-${dia}`;
+
+                    startdate = fechaFormateada;
+                    enddate = fechaFormateada;
+                }
+
+                $.ajax({
+                        url: IPAPI + 'get_code_sms/' + startdate + '/' + enddate,
+                        type: 'GET',
+                        dataType: 'json',
+                        success: function(data) {
+                            var result = '';
+                            data.forEach(function(item) {
+                                result += "<b>Celular</b>: " + item.celular + " <b>Código:</b> " + item.código + " <b>Fecha:</b> " + item.fecha + "<br>"
+                            });
+
+                            if (result == '') {
+                                result = 'No se encontraron registros!';
+                            }
+
+                            $('#result').empty().append(result);
+                            $('#btn-search').html('Buscar').removeAttr('disabled', 'true');
+                        },
+                        error: function(error) {
+                            console.error('Error:', error);
+                            $('#btn-search').html('Buscar').removeAttr('disabled', 'true');
+                        }
+                });
+
+            } catch {
+                document.getElementById('result').textContent = 'Problemas al conectarse con la API!'
+                $('#btn-search').html('Buscar').removeAttr('disabled', 'true');
+            }
+
+    })
+
+    //Gascopack
+    $('#btn-liberar-gp').click(function(){
+        const phone = $('#phone-number').val();
+        const rut = $('#id_rut_true').prop('checked');
+        $('#btn-liberar-gp').html('Liberando Número...').attr('disabled', 'true');
+
+        if (phone == '') {
+            alert('Es necesario ingresar un número de teléfono!');
+            $('#phone-number').focus();
+        } else {
+            try {
+
+                $.ajax({
+                        url: IPAPI + 'set_smsphone_gp/' + phone + '/' + rut,
+                        type: 'PUT',
+                        dataType: 'html',
+                        success: function(data) {
+                            var result = data;
+
+                            $('#result').empty().append(result);
+                            $('#btn-liberar-gp').html('Liberar').removeAttr('disabled', 'true');
+                        },
+                        error: function(error) {
+                            console.error('Error:', error);
+                            $('#btn-liberar-gp').html('Liberar').removeAttr('disabled', 'true');
+                        }
+                });
+
+            } catch {
+                document.getElementById('result').textContent = 'Problemas al conectarse con la API!'
+                $('#btn-liberar-gp').html('Liberar').removeAttr('disabled', 'true');
+            }
+        }
+    });
+
+    /**
+    Gasco Packs Mostrar datos de prueba
+    **/
+    $('#show-data-gp').click(function() {
+    try {
+    $.ajax({
+                        url: IPAPI + 'getdatagascopack',
+                        type: 'GET',
+                        dataType: 'json',
+                        success: function(data) {
+                            var result = '';
+                            data.forEach(function(item) {
+                                result += "<tr><td>" + item.nombre + "</td><td>" + item.rut + "</td><td>" + item.num_serie + "</td><td>" + item.fono + "</td><td>" + item.mail + "</td><td>" + item.categoria + "</td><td><span class='delete-data-gp' style='cursor: pointer;' data-id='" + item.id + "'>Eliminar</span></td></tr>"
+                            });
+
+                            if (result == '') {
+                                result = 'No se encontraron registros!';
+                            }
+
+                            $('#data-gpacks tbody').empty().append(result);
+                            new DataTable('#data-gpacks');
+                            $('#btn-search').html('Buscar').removeAttr('disabled', 'true');
+                        },
+                        error: function(error) {
+                            console.error('Error:', error);
+                            $('#btn-search').html('Buscar').removeAttr('disabled', 'true');
+                        }
+                });
+
+    } catch {
+        alert('Problemas al conectarse a la API')
+    }
+
+    });
+
+    /**
+    **Insertar Datos GascoPacks
+    **/
+    $('#send-data-gp').click(function() {
+
+    $(this).html('Insertando...').attr('disabled', 'true');
+    const nombre = $('#gp-nombre').val();
+    const rut = $('#gp-rut').val();
+    const numserie = $('#gp-numserie').val();
+    const fono = $('#gp-fono').val();
+    const mail = $('#gp-mail').val();
+    const categoria = $('#gp-categoria').val();
+
+
+    try {
+    $.ajax({
+                        url: IPAPI + 'insertdatagascopacks',
+                        type: 'POST',
+                        dataType: 'html',
+                        data:{gp_nombre:nombre, gp_rut:rut, gp_numserie:numserie, gp_fono:fono, gp_mail:mail, gp_categoria:categoria},
+                        success: function(data) {
+                            $('#gp-nombre').val('');
+                            $('#gp-rut').val('');
+                            $('#gp-numserie').val('');
+                            $('#gp-fono').val('');
+                            $('#gp-mail').val('');
+                            $('#gp-categoria').val('');
+
+                            $('#result-insert-datagp').html(data);
+                            $('#send-data-gp').html('Guardar').removeAttr('disabled', 'false');
+                        },
+                        error: function(error) {
+                            console.error('Error:', error);
+                            $('#send-data-gp').html('Buscar').removeAttr('disabled', 'false');
+                        }
+                });
+
+    } catch {
+        $(this).html('Guardar').removeAttr('disabled', 'true');
+    }
+
+    });
+
+    /**
+    **Eliminar Registro
+    **/
+    $(document).on("click", ".delete-data-gp", function() {
+    // Tu código para manejar el evento click aquí
+            const idgp = $(this).attr('data-id');
+            const confirmacion = window.confirm("¿Estás seguro de que deseas borrar este elemento?");
+            const element = $(this);
+
+            // Verifica si el usuario hizo clic en Aceptar o Cancelar en el cuadro de confirmación
+            if (confirmacion) {
+                // El usuario hizo clic en Aceptar, realiza la acción de borrado
+                $.ajax({
+                        url: IPAPI + 'del_data_gc/' + idgp,
+                        type: 'DELETE',
+                        dataType: 'html',
+                        success: function(data) {
+                            var result = data;
+
+                            $('#result-delete-gp').html("<div class=\"alert alert-success\" role=\"alert\">El elemento ha sido borrado.</div>");
+
+                            setTimeout(function() {
+                                $('#result-delete-gp').fadeOut('slow');
+                            }, 5000);
+                            element.closest("tr").remove();
+                        },
+                        error: function(error) {
+                            console.error('Error:', error);
+                            $('#result-delete-gp').html("<div class=\"alert alert-danger\" role=\"alert\">Problemas con la eliminación del registro.</div>" + error);
+                        }
+                });
+
+
+                // Aquí puedes agregar la lógica para borrar el elemento
+            } else {
+                // El usuario hizo clic en Cancelar, no realiza ninguna acción
+                return false;
+            }
+
+    });
+
+
+    //Gascontigo
+    $('#btn-liberar').click(function(){
+        const phone = $('#phone-number').val();
+        $('#btn-liberar').html('Liberando Número...').attr('disabled', 'true');
+
+        if (phone == '') {
+            alert('Es necesario ingresar un número de teléfono!');
+            $('#phone-number').focus();
+        } else {
+            try {
+
+                $.ajax({
+                        url: IPAPI + 'del_smsphone_gc/' + phone,
+                        type: 'DELETE',
+                        dataType: 'html',
+                        success: function(data) {
+                            var result = data;
+
+                            $('#result').empty().append(result);
+                            $('#btn-liberar').html('Liberar').removeAttr('disabled', 'true');
+                        },
+                        error: function(error) {
+                            console.error('Error:', error);
+                            $('#btn-liberar').html('Liberar').removeAttr('disabled', 'true');
+                        }
+                });
+
+            } catch {
+                document.getElementById('result').textContent = 'Problemas al conectarse con la API!'
+                $('#btn-liberar').html('Liberar').removeAttr('disabled', 'true');
+            }
+        }
+    });
+
+    //Jira
+    $('#btn-search-issue').click(function() {
+        const idissue = $('#id-issue').val();
+
+        if (idissue.trim() == '') {
+            alert('Es necesario ingresar un ID de Issue');
+            $('#id-issue').focus();
+            return false;
+        } else {
+                $.ajax({
+                                url: IPAPI + 'get_bugs_jira/' + idissue,
+                                type: 'GET',
+                                dataType: 'json',
+                                success: function(data) {
+
+                                    var result = '';
+                                    data.forEach(function(item) {
+                                        item = JSON.parse(item);
+                                        result += "<tr><td>" + item.id + "</td><td>" + item.autor + "</td><td>" + item.severidad + "</td><td>" + item.categoria + "</td><td>" + item.body + "</td><td>" + item.project + "</td><td>" + item.created + "</td></tr>"
+                                    });
+
+                                    if (result == '') {
+                                        result = 'No se encontraron registros!';
+                                    }
+
+                                    $('#data-issues-jira tbody').empty().append(result);
+                                    new DataTable('#data-issues-jira');
+                                    //$('#btn-search-issue').html('Buscar').removeAttr('disabled', 'true');
+                                },
+                                error: function(error) {
+                                    console.error('Error:', error);
+                                    $('#btn-search-issue').html('Buscar').removeAttr('disabled', 'true');
+                                }
+                        });
+        }
+
+
+    })
+})
+
+
